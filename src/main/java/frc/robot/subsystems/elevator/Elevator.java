@@ -17,11 +17,14 @@ public class Elevator extends SubsystemBase {
     private SparkMax leftMotor = new SparkMax(ElevatorConstants.leftElevatorMotorID, MotorType.kBrushless);
     private SparkMax rightMotor = new SparkMax(ElevatorConstants.rightElevatorMotorID, MotorType.kBrushless);
 
-    private SparkLimitSwitch limitSwitch;
+    private SparkLimitSwitch bottomLimitSwitch;
+    private SparkLimitSwitch topLimitSwitch;
 
-    public Elevator() {
+    public Elevator(SparkLimitSwitch topLimitSwitch) {
         final SparkMaxConfig leftMotorConfig = new SparkMaxConfig();
         final SparkMaxConfig rightMotorConfig = new SparkMaxConfig();
+
+        rightMotorConfig.inverted(false);
 
         leftMotorConfig.follow(rightMotor, true);
 
@@ -33,7 +36,8 @@ public class Elevator extends SubsystemBase {
         leftMotor.configure(leftMotorConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
         rightMotor.configure(rightMotorConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
 
-        limitSwitch = rightMotor.getReverseLimitSwitch();
+        this.bottomLimitSwitch = rightMotor.getReverseLimitSwitch();
+        this.topLimitSwitch = topLimitSwitch;
 
     }
 
@@ -42,7 +46,7 @@ public class Elevator extends SubsystemBase {
     }
 
     private void goUp() {
-        if (false) {
+        if (!topLimitSwitch.isPressed()) {
             rightMotor.set(ElevatorConstants.speed);
         } else {
             stop();
@@ -50,7 +54,7 @@ public class Elevator extends SubsystemBase {
     }
 
     private void goDown() {
-        if (!limitSwitch.isPressed()) {
+        if (!bottomLimitSwitch.isPressed()) {
             rightMotor.set(-ElevatorConstants.speed);
         } else {
             stop();

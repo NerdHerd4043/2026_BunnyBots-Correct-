@@ -14,6 +14,7 @@ import frc.robot.commands.Drive;
 import frc.robot.subsystems.drivebase.DriveConstants;
 import frc.robot.subsystems.drivebase.Drivebase;
 import frc.robot.subsystems.elevator.Elevator;
+import frc.robot.subsystems.intake.Intake;
 import frc.robot.subsystems.limelight.Limelight;
 import cowlib.Util;
 
@@ -23,7 +24,8 @@ public class RobotContainer {
 
   Drivebase drivebase = new Drivebase();
   Limelight limelight = new Limelight();
-  Elevator elevator = new Elevator();
+  Intake intake = new Intake();
+  Elevator elevator = new Elevator(intake.getTopLimtitSwitch());
 
   public RobotContainer() {
     drivebase.setDefaultCommand(

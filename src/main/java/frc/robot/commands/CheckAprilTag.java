@@ -4,14 +4,16 @@ import edu.wpi.first.math.controller.PIDController;
 import edu.wpi.first.math.geometry.Pose3d;
 import edu.wpi.first.wpilibj2.command.Command;
 import frc.robot.LimelightHelpers;
-import frc.robot.LimelightHelpers.RawFiducial;
 import frc.robot.subsystems.drivebase.Drivebase;
+import frc.robot.subsystems.elevator.Elevator;
 import frc.robot.subsystems.limelight.Limelight;
 import frc.robot.subsystems.limelight.LimelightConstants;
 
 public class CheckAprilTag extends Command {
     final Limelight limeLight;
+
     private Drivebase drivebase;
+    private Elevator elevator;
 
     /*
      * This is the PID loop array
@@ -26,9 +28,11 @@ public class CheckAprilTag extends Command {
             new PIDController(LimelightConstants.YkP, LimelightConstants.YkI, LimelightConstants.YkD)
     };
 
-    public CheckAprilTag(Limelight limeLight, Drivebase drivebase) {
+    public CheckAprilTag(Limelight limeLight, Drivebase drivebase, Elevator elevator) {
         this.limeLight = limeLight;
+
         this.drivebase = drivebase;
+        this.elevator = elevator;
 
         addRequirements(this.limeLight);
 
@@ -41,6 +45,9 @@ public class CheckAprilTag extends Command {
 
     @Override
     public void execute() {
+
+        // Also for if I have the time or if needed for proper alinment
+
         // RawFiducial fisucialsRight[] =
         // LimelightHelpers.getRawFiducials("limelight-right");
         // RawFiducial fisucialsLeft[] =
@@ -88,6 +95,7 @@ public class CheckAprilTag extends Command {
             return LimelightConstants.turningSpeed;
 
             // For if I have time to get PID stuff working
+
             // return PIDArray[0].calculate(limeLightTX);
 
         } else if (limeLightTX <= 0 - LimelightConstants.turningDeadband) {
@@ -95,6 +103,7 @@ public class CheckAprilTag extends Command {
             return -LimelightConstants.turningSpeed;
 
             // For if I have time to get PID stuff working
+
             // return PIDArray[0].calculate(limeLightTX);
 
         }
@@ -111,6 +120,7 @@ public class CheckAprilTag extends Command {
             return -LimelightConstants.movingSpeed;
 
             // For if I have time to get PID stuff working
+
             // return PIDArray[1].calculate(disRobotToAprilTagX);
 
         } else if (disRobotToAprilTagX < 0 - LimelightConstants.xMovingDeadband) {
@@ -118,6 +128,7 @@ public class CheckAprilTag extends Command {
             return LimelightConstants.movingSpeed;
 
             // For if I have time to get PID stuff working
+
             // return PIDArray[1].calculate(disRobotToAprilTagX);
 
         }
@@ -127,13 +138,18 @@ public class CheckAprilTag extends Command {
     }
 
     private double getYSpeed(Pose3d pos) {
-        double disRobotToAprilTagY = pos.getX();
+        double disRobotToAprilTag = pos.getX();
 
-        if (disRobotToAprilTagY > 0 + LimelightConstants.yMovingDeadband) {
+        if (disRobotToAprilTag <= LimelightConstants.raiseElevatorDis) {
+
+        }
+
+        if (disRobotToAprilTag > 0 + LimelightConstants.yMovingDeadband) {
             // Move the robot forword
             return LimelightConstants.movingSpeed;
 
             // For if I have time to get PID stuff working
+
             // return PIDArray[2].calculate(disRobotToAprilTagY);
 
         }

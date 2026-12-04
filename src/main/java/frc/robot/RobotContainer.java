@@ -80,7 +80,8 @@ public class RobotContainer {
 
     Trigger cancelAutoAprilTag = new Trigger(() -> anyJoystickInput());
 
-    Command aprilTagCommand = Commands.sequence(new CheckAprilTag(limelight, drivebase).until(cancelAutoAprilTag));
+    Command aprilTagCommand = Commands
+        .sequence(new CheckAprilTag(limelight, drivebase, elevator).until(cancelAutoAprilTag));
 
     controller.a().toggleOnTrue(aprilTagCommand);
 

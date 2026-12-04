@@ -10,6 +10,7 @@ import com.revrobotics.spark.config.SparkMaxConfig;
 
 import edu.wpi.first.epilogue.Logged;
 import edu.wpi.first.wpilibj2.command.Command;
+import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 
 @Logged
@@ -76,6 +77,13 @@ public class Elevator extends SubsystemBase {
         }).finallyDo(() -> {
             stop();
         });
+
+    }
+
+    public void goValueCommand(Double metters) {
+        Command upDownCommand = Commands.either(runOnce(() -> goUp()), runOnce(() -> goDown()), () -> metters > 0);
+
+        Commands.sequence(upDownCommand, Commands.waitSeconds(0), runOnce(() -> stop()));
 
     }
 

@@ -5,6 +5,8 @@ public final class LimelightConstants {
     public static final double yMovingDeadband = 0.1;
     public static final double xMovingDeadband = 0.1;
 
+    public static final double raiseElevatorDis = 2.0;
+
     public static final double turningSpeed = 0.1;
     public static final double movingSpeed = 0.3;
 

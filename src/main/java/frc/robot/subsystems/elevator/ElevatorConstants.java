@@ -8,4 +8,6 @@ public final class ElevatorConstants {
 
     public static final double speed = 0.1;
 
+    public static final double elevatorRaiseSpeedMPerS = 0.0;
+
 }

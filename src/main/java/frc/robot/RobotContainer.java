@@ -16,6 +16,9 @@ import frc.robot.subsystems.drivebase.Drivebase;
 import frc.robot.subsystems.elevator.Elevator;
 import frc.robot.subsystems.intake.Intake;
 import frc.robot.subsystems.limelight.Limelight;
+
+import com.pathplanner.lib.auto.NamedCommands;
+
 import cowlib.Util;
 
 public class RobotContainer {
@@ -34,6 +37,7 @@ public class RobotContainer {
             this::getScaledXY,
             () -> scaleRotationAxis(controller.getRightX())));
 
+    configureNamedCommands();
     configureBindings();
   }
 
@@ -68,8 +72,8 @@ public class RobotContainer {
     return Math.copySign(input * input, input);
   }
 
-  public double getFieldAngle() {
-    return drivebase.getFieldAngle();
+  private void configureNamedCommands() {
+    NamedCommands.registerCommand(null, Commands.sequence());
   }
 
   private void configureBindings() {

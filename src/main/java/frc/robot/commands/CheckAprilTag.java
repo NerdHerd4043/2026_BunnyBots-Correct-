@@ -4,6 +4,7 @@ import edu.wpi.first.math.controller.PIDController;
 import edu.wpi.first.math.geometry.Pose3d;
 import edu.wpi.first.wpilibj2.command.Command;
 import frc.robot.LimelightHelpers;
+import frc.robot.LimelightHelpers.RawFiducial;
 import frc.robot.subsystems.drivebase.Drivebase;
 import frc.robot.subsystems.limelight.Limelight;
 import frc.robot.subsystems.limelight.LimelightConstants;
@@ -19,7 +20,7 @@ public class CheckAprilTag extends Command {
      * Index 1 is for left and right movment (X) control
      * Index 2 is for forward movment (Y) control
      */
-    private PIDController[] PIDArray = {
+    private PIDController[] PIDVector = {
             new PIDController(LimelightConstants.RotkP, LimelightConstants.RotkI, LimelightConstants.RotkD),
             new PIDController(LimelightConstants.XkP, LimelightConstants.XkI, LimelightConstants.XkD),
             new PIDController(LimelightConstants.YkP, LimelightConstants.YkI, LimelightConstants.YkD)
@@ -32,38 +33,54 @@ public class CheckAprilTag extends Command {
         addRequirements(this.limeLight);
 
         for (int i = 0; i < 3; i++) {
-            PIDArray[i].disableContinuousInput();
-            PIDArray[i].setSetpoint(0.0);
+            PIDVector[i].disableContinuousInput();
+            PIDVector[i].setSetpoint(0.0);
         }
 
     }
 
     @Override
     public void execute() {
+        // RawFiducial fisucialsRight[] =
+        // LimelightHelpers.getRawFiducials("limelight-right");
+        // RawFiducial fisucialsLeft[] =
+        // LimelightHelpers.getRawFiducials("limelight-left");
+
+        // double ambiguity = fisucialsRight[0].ambiguity;
+
         // do we have mr. target
-        if (LimelightHelpers.getTV("limelight-left")) {
+        if (LimelightHelpers.getTV("limelight-right")) {
+            Pose3d pos = LimelightHelpers.getTargetPose3d_RobotSpace("limelight-right");
+
+            drivebase.robotOrientedDrive(getXSpeed(pos), getYSpeed(pos), getTurningSpeed("limelight-right"));
+
+        } else if (LimelightHelpers.getTV("limelight-left")) {
             Pose3d pos = LimelightHelpers.getTargetPose3d_RobotSpace("limelight-left");
 
-            drivebase.robotOrientedDrive(getXSpeed(pos), getYSpeed(pos), getTurningSpeed());
+            drivebase.robotOrientedDrive(getXSpeed(pos), getYSpeed(pos), getTurningSpeed("limelight-left"));
 
         } else {
-            drivebase.robotOrientedDrive(0.0, 0.0, 0.0);
+            stopRobot();
 
         }
     }
 
     @Override
     public boolean isFinished() {
-        return !LimelightHelpers.getTV("limelight-left");
+        return !LimelightHelpers.getTV("limelight-right") && !LimelightHelpers.getTV("limelight-left");
     }
 
     @Override
     public void end(boolean interrupted) {
+        stopRobot();
+    }
+
+    private void stopRobot() {
         drivebase.robotOrientedDrive(0.0, 0.0, 0.0);
     }
 
-    private double getTurningSpeed() {
-        double limeLightTX = LimelightHelpers.getTX("limelight-left");
+    private double getTurningSpeed(String limelightName) {
+        double limeLightTX = LimelightHelpers.getTX(limelightName);
 
         // angles are good yes :D
         if (limeLightTX >= 0 + LimelightConstants.turningDeadband) {

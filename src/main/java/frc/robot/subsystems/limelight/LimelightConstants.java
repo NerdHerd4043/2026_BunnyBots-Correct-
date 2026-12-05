@@ -1,14 +1,14 @@
 package frc.robot.subsystems.limelight;
 
 public final class LimelightConstants {
-    public static final double turningDeadband = 7.5;
+    public static final double turningDeadband = 5.0;
     public static final double yMovingDeadband = 0.1;
     public static final double xMovingDeadband = 0.1;
 
     public static final double raiseElevatorDis = 2.0;
 
-    public static final double turningSpeed = 0.1;
-    public static final double movingSpeed = 0.3;
+    public static final double turningSpeed = 0.05;
+    public static final double movingSpeed = 0.05;
 
     // Rotation (Rot) PID
     public static final double RotkP = 0.0;

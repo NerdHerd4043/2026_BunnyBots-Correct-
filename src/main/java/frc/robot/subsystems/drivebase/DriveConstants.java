@@ -35,7 +35,7 @@ public class DriveConstants {
     public static final SwerveModuleConfig frontRight = new SwerveModuleConfig(1, 5, 9, false);
     public static final SwerveModuleConfig backRight = new SwerveModuleConfig(2, 6, 10, true);
     public static final SwerveModuleConfig backLeft = new SwerveModuleConfig(3, 7, 11, true);
-    public static final SwerveModuleConfig frontLeft = new SwerveModuleConfig(4, 8, 12, false);
+    public static final SwerveModuleConfig frontLeft = new SwerveModuleConfig(4, 8, 12, true);
   }
 
   public static final class ModuleLocations {

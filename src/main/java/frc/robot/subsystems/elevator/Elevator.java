@@ -18,8 +18,8 @@ public class Elevator extends SubsystemBase {
     private SparkMax leftMotor = new SparkMax(ElevatorConstants.leftElevatorMotorID, MotorType.kBrushless);
     private SparkMax rightMotor = new SparkMax(ElevatorConstants.rightElevatorMotorID, MotorType.kBrushless);
 
-    private SparkLimitSwitch bottomLimitSwitch;
-    private SparkLimitSwitch topLimitSwitch;
+    // private SparkLimitSwitch bottomLimitSwitch;
+    // private SparkLimitSwitch topLimitSwitch;
 
     public Elevator(SparkLimitSwitch topLimitSwitch) {
         final SparkMaxConfig leftMotorConfig = new SparkMaxConfig();
@@ -32,13 +32,13 @@ public class Elevator extends SubsystemBase {
         leftMotorConfig.smartCurrentLimit(ElevatorConstants.currentLimit);
         rightMotorConfig.smartCurrentLimit(ElevatorConstants.currentLimit);
 
-        rightMotorConfig.limitSwitch.reverseLimitSwitchType(LimitSwitchConfig.Type.kNormallyOpen);
+        // rightMotorConfig.limitSwitch.reverseLimitSwitchType(LimitSwitchConfig.Type.kNormallyOpen);
 
         leftMotor.configure(leftMotorConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
         rightMotor.configure(rightMotorConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
 
-        this.bottomLimitSwitch = rightMotor.getReverseLimitSwitch();
-        this.topLimitSwitch = topLimitSwitch;
+        // this.bottomLimitSwitch = rightMotor.getReverseLimitSwitch();
+        // this.topLimitSwitch = topLimitSwitch;
 
     }
 
@@ -47,19 +47,19 @@ public class Elevator extends SubsystemBase {
     }
 
     private void goUp() {
-        if (!topLimitSwitch.isPressed()) {
-            rightMotor.set(ElevatorConstants.speed);
-        } else {
-            stop();
-        }
+        // if (!topLimitSwitch.isPressed()) {
+        rightMotor.set(ElevatorConstants.speed);
+        // } else {
+        stop();
+        // }
     }
 
     private void goDown() {
-        if (!bottomLimitSwitch.isPressed()) {
-            rightMotor.set(-ElevatorConstants.speed);
-        } else {
-            stop();
-        }
+        // if (!bottomLimitSwitch.isPressed()) {
+        rightMotor.set(-ElevatorConstants.speed);
+        // } else {
+        stop();
+        // }
     }
 
     public Command goUpCommand() {

@@ -17,7 +17,7 @@ public class Intake extends SubsystemBase {
     public Intake() {
         final SparkMaxConfig intakeConfig = new SparkMaxConfig();
 
-        intakeConfig.inverted(true);
+        intakeConfig.inverted(false);
 
         intakeConfig.limitSwitch.reverseLimitSwitchType(LimitSwitchConfig.Type.kNormallyOpen);
 
@@ -28,7 +28,7 @@ public class Intake extends SubsystemBase {
         return intakeMotor.getReverseLimitSwitch();
     }
 
-    public void runIntake() {
+    public void runIntake(int direction) {
         intakeMotor.set(IntakeConstants.intakeMotorSpeed);
     }
 
@@ -36,9 +36,17 @@ public class Intake extends SubsystemBase {
         intakeMotor.stopMotor();
     }
 
-    public Command runIntakeCommand() {
-        return this.runOnce(() -> {
-            runIntake();
+    public Command intakeCommand() {
+        return this.run(() -> {
+            runIntake(1);
+        }).finallyDo(() -> {
+            stopIntake();
+        });
+    }
+
+    public Command outtakeCommand() {
+        return this.run(() -> {
+            runIntake(-1);
         }).finallyDo(() -> {
             stopIntake();
         });

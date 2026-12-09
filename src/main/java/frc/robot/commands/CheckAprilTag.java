@@ -57,15 +57,12 @@ public class CheckAprilTag extends Command {
         // double ambiguity = fisucialsRight[0].ambiguity;
 
         // do we have mr. target
-        // if (LimelightHelpers.getTV("limelight-right")) {
-        // Pose3d pos = LimelightHelpers.getTargetPose3d_RobotSpace("limelight-right");
+        if (LimelightHelpers.getTV("limelight-right")) {
+            Pose3d pos = LimelightHelpers.getTargetPose3d_RobotSpace("limelight-right");
 
-        // drivebase.robotOrientedDrive(getXSpeed(pos), getYSpeed(pos),
-        // getTurningSpeed("limelight-right"));
+            drivebase.robotOrientedDrive(getXSpeed(pos), 0, 0);
 
-        // } else
-
-        if (LimelightHelpers.getTV("limelight-left")) {
+        } else if (LimelightHelpers.getTV("limelight-left")) {
             Pose3d pos = LimelightHelpers.getTargetPose3d_RobotSpace("limelight-left");
 
             drivebase.robotOrientedDrive(getXSpeed(pos), 0, 0);
@@ -119,7 +116,7 @@ public class CheckAprilTag extends Command {
     private double getXSpeed(Pose3d pos) {
         double disRobotToAprilTagX = pos.getX();
 
-        SmartDashboard.putNumber("Rotation From Robot to April Tag", disRobotToAprilTagX);
+        SmartDashboard.putNumber("Distence From Robot to April Tag X", disRobotToAprilTagX);
 
         if (disRobotToAprilTagX > 0 + LimelightConstants.xMovingDeadband) {
             // Move the robot left

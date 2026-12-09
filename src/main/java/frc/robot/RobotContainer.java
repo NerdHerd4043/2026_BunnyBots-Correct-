@@ -88,6 +88,9 @@ public class RobotContainer {
     controller.povUp().whileTrue(elevator.goUpCommand());
     controller.povDown().whileTrue(elevator.goDownCommand());
 
+    controller.x().whileTrue(intake.intakeCommand());
+    controller.y().whileTrue(intake.outtakeCommand());
+
   }
 
   private boolean anyJoystickInput() {

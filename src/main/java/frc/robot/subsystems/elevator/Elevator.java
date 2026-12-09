@@ -5,7 +5,6 @@ import com.revrobotics.ResetMode;
 import com.revrobotics.spark.SparkMax;
 import com.revrobotics.spark.SparkLimitSwitch;
 import com.revrobotics.spark.SparkLowLevel.MotorType;
-import com.revrobotics.spark.config.LimitSwitchConfig;
 import com.revrobotics.spark.config.SparkMaxConfig;
 
 import edu.wpi.first.epilogue.Logged;
@@ -25,7 +24,7 @@ public class Elevator extends SubsystemBase {
         final SparkMaxConfig leftMotorConfig = new SparkMaxConfig();
         final SparkMaxConfig rightMotorConfig = new SparkMaxConfig();
 
-        rightMotorConfig.inverted(false);
+        rightMotorConfig.inverted(true);
 
         leftMotorConfig.follow(rightMotor, true);
 
@@ -40,6 +39,8 @@ public class Elevator extends SubsystemBase {
         // this.bottomLimitSwitch = rightMotor.getReverseLimitSwitch();
         // this.topLimitSwitch = topLimitSwitch;
 
+        rightMotor.getAnalog().getVoltage();
+
     }
 
     private void stop() {
@@ -47,41 +48,40 @@ public class Elevator extends SubsystemBase {
     }
 
     private void goUp() {
-        // if (!topLimitSwitch.isPressed()) {
         rightMotor.set(ElevatorConstants.speed);
-        // } else {
-        stop();
-        // }
+
     }
 
     private void goDown() {
-        // if (!bottomLimitSwitch.isPressed()) {
         rightMotor.set(-ElevatorConstants.speed);
-        // } else {
-        stop();
-        // }
+
     }
 
     public Command goUpCommand() {
-        return this.runOnce(() -> {
+        return this.run(() -> {
             goUp();
         }).finallyDo(() -> {
+
             stop();
         });
 
     }
 
     public Command goDownCommand() {
-        return this.runOnce(() -> {
-            goDown();
+        return this.run(() -> {
+            if (rightMotor.getAnalog().getVoltage() < 3) {
+                goDown();
+            } else {
+                stop();
+            }
         }).finallyDo(() -> {
             stop();
         });
 
     }
 
-    public void goValueCommand(Double metters) {
-        Command upDownCommand = Commands.either(runOnce(() -> goUp()), runOnce(() -> goDown()), () -> metters > 0);
+    public void goValueCommand(Double meters) {
+        Command upDownCommand = Commands.either(runOnce(() -> goUp()), runOnce(() -> goDown()), () -> meters > 0);
 
         Commands.sequence(upDownCommand, Commands.waitSeconds(0), runOnce(() -> stop()));
 

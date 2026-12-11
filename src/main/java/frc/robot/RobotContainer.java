@@ -83,13 +83,15 @@ public class RobotContainer {
     Command aprilTagCommand = Commands
         .sequence(new CheckAprilTag(limelight, drivebase, elevator).until(cancelAutoAprilTag));
 
-    controller.a().toggleOnTrue(aprilTagCommand);
+    controller.a().whileTrue(aprilTagCommand);
 
     controller.povUp().whileTrue(elevator.goUpCommand());
     controller.povDown().whileTrue(elevator.goDownCommand());
 
     controller.x().whileTrue(intake.intakeCommand());
     controller.y().whileTrue(intake.outtakeCommand());
+
+    controller.b().onTrue(drivebase.resetGyro());
 
   }
 

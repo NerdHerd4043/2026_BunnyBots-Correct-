@@ -57,15 +57,16 @@ public class CheckAprilTag extends Command {
         // double ambiguity = fisucialsRight[0].ambiguity;
 
         // do we have mr. target
-        if (LimelightHelpers.getTV("limelight-right")) {
-            Pose3d pos = LimelightHelpers.getTargetPose3d_RobotSpace("limelight-right");
+        // if (LimelightHelpers.getTV("limelight-right")) {
+        // Pose3d pos = LimelightHelpers.getTargetPose3d_RobotSpace("limelight-right");
 
-            drivebase.robotOrientedDrive(getXSpeed(pos), 0, 0);
+        // drivebase.robotOrientedDrive(getXSpeed(pos), 0, 0);
 
-        } else if (LimelightHelpers.getTV("limelight-left")) {
+        // } else
+        if (LimelightHelpers.getTV("limelight-left")) {
             Pose3d pos = LimelightHelpers.getTargetPose3d_RobotSpace("limelight-left");
 
-            drivebase.robotOrientedDrive(getXSpeed(pos), 0, 0);
+            drivebase.robotOrientedDrive(getYSpeed(pos), getXSpeed(pos), getTurningSpeed(pos));
 
         } else {
             stopRobot();
@@ -87,13 +88,15 @@ public class CheckAprilTag extends Command {
         drivebase.robotOrientedDrive(0.0, 0.0, 0.0);
     }
 
-    private double getTurningSpeed(String limelightName) {
-        double limeLightTX = LimelightHelpers.getTX(limelightName);
+    private double getTurningSpeed(Pose3d pos) {
+        double limeLightTX = pos.getRotation().getY();
+
+        SmartDashboard.putNumber("Rotation of Robot to Apriltag", limeLightTX);
 
         // angles are good yes :D
         if (limeLightTX >= 0 + LimelightConstants.turningDeadband) {
             // Rotate robot right
-            return LimelightConstants.turningSpeed;
+            return -LimelightConstants.turningSpeed;
 
             // For if I have time to get PID stuff working
 
@@ -101,7 +104,7 @@ public class CheckAprilTag extends Command {
 
         } else if (limeLightTX <= 0 - LimelightConstants.turningDeadband) {
             // Rotate robot left
-            return -LimelightConstants.turningSpeed;
+            return LimelightConstants.turningSpeed;
 
             // For if I have time to get PID stuff working
 
@@ -110,7 +113,6 @@ public class CheckAprilTag extends Command {
         }
         // Stop turning
         return 0.0;
-
     }
 
     private double getXSpeed(Pose3d pos) {

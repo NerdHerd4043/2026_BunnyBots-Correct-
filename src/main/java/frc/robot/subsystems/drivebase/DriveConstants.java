@@ -12,7 +12,7 @@ public class DriveConstants {
   public static final Rotation2d backLeftZeroRotation = new Rotation2d(0.0);
   public static final Rotation2d backRightZeroRotation = new Rotation2d(0.0);
 
-  public static final double deadband = 0.08;
+  public static final double deadband = 0.04;
   public static final double autoCancelThreshold = 0.35;
 
   public static final int currentLimit = 40;
@@ -32,10 +32,10 @@ public class DriveConstants {
   }
 
   public static final class SwerveModules {
-    public static final SwerveModuleConfig frontRight = new SwerveModuleConfig(1, 5, 9, false);
+    public static final SwerveModuleConfig frontRight = new SwerveModuleConfig(1, 5, 9, true);
     public static final SwerveModuleConfig backRight = new SwerveModuleConfig(2, 6, 10, true);
-    public static final SwerveModuleConfig backLeft = new SwerveModuleConfig(3, 7, 11, true);
-    public static final SwerveModuleConfig frontLeft = new SwerveModuleConfig(4, 8, 12, true);
+    public static final SwerveModuleConfig backLeft = new SwerveModuleConfig(3, 7, 11, false);
+    public static final SwerveModuleConfig frontLeft = new SwerveModuleConfig(4, 8, 12, false);
   }
 
   public static final class ModuleLocations {

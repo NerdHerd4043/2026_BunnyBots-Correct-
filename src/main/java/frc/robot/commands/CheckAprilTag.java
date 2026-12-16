@@ -60,12 +60,16 @@ public class CheckAprilTag extends Command {
         if (LimelightHelpers.getTV("limelight-right")) {
             Pose3d pos = LimelightHelpers.getTargetPose3d_RobotSpace("limelight-right");
 
-            drivebase.robotOrientedDrive(getXSpeed(pos), getYSpeed(pos), getTurningSpeed(pos));
+            drivebase.robotOrientedDrive(getXSpeed(pos), 0, 0);
+
+            System.out.println(getXSpeed(pos));
 
         } else if (LimelightHelpers.getTV("limelight-left")) {
             Pose3d pos = LimelightHelpers.getTargetPose3d_RobotSpace("limelight-left");
 
-            drivebase.robotOrientedDrive(getXSpeed(pos), getYSpeed(pos), getTurningSpeed(pos));
+            drivebase.robotOrientedDrive(getXSpeed(pos), 0, 0);
+
+            System.out.println(getXSpeed(pos));
 
         } else {
             stopRobot();
@@ -142,9 +146,9 @@ public class CheckAprilTag extends Command {
     }
 
     private double getXSpeed(Pose3d pos) {
-        double disRobotToAprilTag = pos.getX();
+        double disRobotToAprilTag = -pos.getY();
 
-        SmartDashboard.putNumber("Limelight - x", disRobotToAprilTag);
+        System.out.println(disRobotToAprilTag);
 
         if (disRobotToAprilTag <= LimelightConstants.raiseElevatorDis) {
 

@@ -2,8 +2,10 @@ package frc.robot.subsystems.limelight;
 
 public final class LimelightConstants {
     public static final double turningDeadband = 0.05;
-    public static final double yMovingDeadband = 0.01;
-    public static final double xMovingDeadband = 0.1;
+    public static final double xMovingDeadband = 0.05;
+    public static final double yMovingDeadband = 0.1;
+
+    public static final double xOffset = -0.42;
 
     public static final double raiseElevatorDis = 2.0;
 

@@ -57,16 +57,15 @@ public class CheckAprilTag extends Command {
         // double ambiguity = fisucialsRight[0].ambiguity;
 
         // do we have mr. target
-        // if (LimelightHelpers.getTV("limelight-right")) {
-        // Pose3d pos = LimelightHelpers.getTargetPose3d_RobotSpace("limelight-right");
+        if (LimelightHelpers.getTV("limelight-right")) {
+            Pose3d pos = LimelightHelpers.getTargetPose3d_RobotSpace("limelight-right");
 
-        // drivebase.robotOrientedDrive(getXSpeed(pos), 0, 0);
+            drivebase.robotOrientedDrive(getXSpeed(pos), getYSpeed(pos), getTurningSpeed(pos));
 
-        // } else
-        if (LimelightHelpers.getTV("limelight-left")) {
+        } else if (LimelightHelpers.getTV("limelight-left")) {
             Pose3d pos = LimelightHelpers.getTargetPose3d_RobotSpace("limelight-left");
 
-            drivebase.robotOrientedDrive(getYSpeed(pos), getXSpeed(pos), getTurningSpeed(pos));
+            drivebase.robotOrientedDrive(getXSpeed(pos), getYSpeed(pos), getTurningSpeed(pos));
 
         } else {
             stopRobot();
@@ -115,12 +114,12 @@ public class CheckAprilTag extends Command {
         return 0.0;
     }
 
-    private double getXSpeed(Pose3d pos) {
-        double disRobotToAprilTagX = pos.getX();
+    private double getYSpeed(Pose3d pos) {
+        double disRobotToAprilTagY = pos.getX();
 
-        SmartDashboard.putNumber("Distence From Robot to April Tag X", disRobotToAprilTagX);
+        SmartDashboard.putNumber("Distence From Robot to April Tag Y", disRobotToAprilTagY);
 
-        if (disRobotToAprilTagX > 0 + LimelightConstants.xMovingDeadband) {
+        if (disRobotToAprilTagY > 0 + LimelightConstants.yMovingDeadband) {
             // Move the robot left
             return -LimelightConstants.movingSpeed;
 
@@ -128,7 +127,7 @@ public class CheckAprilTag extends Command {
 
             // return PIDArray[1].calculate(disRobotToAprilTagX);
 
-        } else if (disRobotToAprilTagX < 0 - LimelightConstants.xMovingDeadband) {
+        } else if (disRobotToAprilTagY < 0 - LimelightConstants.yMovingDeadband) {
             // Move the robot right
             return LimelightConstants.movingSpeed;
 
@@ -142,14 +141,16 @@ public class CheckAprilTag extends Command {
 
     }
 
-    private double getYSpeed(Pose3d pos) {
+    private double getXSpeed(Pose3d pos) {
         double disRobotToAprilTag = pos.getX();
+
+        SmartDashboard.putNumber("Limelight - x", disRobotToAprilTag);
 
         if (disRobotToAprilTag <= LimelightConstants.raiseElevatorDis) {
 
         }
 
-        if (disRobotToAprilTag > 0 + LimelightConstants.yMovingDeadband) {
+        if (disRobotToAprilTag > 0 + LimelightConstants.xMovingDeadband) {
             // Move the robot forword
             return LimelightConstants.movingSpeed;
 

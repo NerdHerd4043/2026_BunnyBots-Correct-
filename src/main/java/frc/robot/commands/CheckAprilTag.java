@@ -6,7 +6,6 @@ import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
 import frc.robot.LimelightHelpers;
 import frc.robot.subsystems.drivebase.Drivebase;
-import frc.robot.subsystems.elevator.Elevator;
 import frc.robot.subsystems.limelight.Limelight;
 import frc.robot.subsystems.limelight.LimelightConstants;
 
@@ -14,7 +13,6 @@ public class CheckAprilTag extends Command {
     final Limelight limeLight;
 
     private Drivebase drivebase;
-    private Elevator elevator;
 
     /*
      * This is the PID loop array
@@ -29,11 +27,10 @@ public class CheckAprilTag extends Command {
             new PIDController(LimelightConstants.YkP, LimelightConstants.YkI, LimelightConstants.YkD)
     };
 
-    public CheckAprilTag(Limelight limeLight, Drivebase drivebase, Elevator elevator) {
+    public CheckAprilTag(Limelight limeLight, Drivebase drivebase) {
         this.limeLight = limeLight;
 
         this.drivebase = drivebase;
-        this.elevator = elevator;
 
         addRequirements(this.limeLight);
 
@@ -141,12 +138,6 @@ public class CheckAprilTag extends Command {
 
     private double getXSpeed(Pose3d pos) {
         double disRobotToAprilTag = LimelightConstants.xOffset - pos.getZ();
-
-        System.out.println(disRobotToAprilTag);
-
-        if (disRobotToAprilTag <= LimelightConstants.raiseElevatorDis) {
-
-        }
 
         if (disRobotToAprilTag > 0 + LimelightConstants.xMovingDeadband) {
             // Move the robot forword

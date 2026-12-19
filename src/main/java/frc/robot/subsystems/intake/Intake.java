@@ -3,7 +3,6 @@ package frc.robot.subsystems.intake;
 import com.revrobotics.PersistMode;
 import com.revrobotics.ResetMode;
 import com.revrobotics.spark.SparkMax;
-import com.revrobotics.spark.SparkLimitSwitch;
 import com.revrobotics.spark.SparkLowLevel.MotorType;
 import com.revrobotics.spark.config.LimitSwitchConfig;
 import com.revrobotics.spark.config.SparkMaxConfig;
@@ -18,6 +17,8 @@ public class Intake extends SubsystemBase {
         final SparkMaxConfig intakeConfig = new SparkMaxConfig();
 
         intakeConfig.inverted(false);
+
+        intakeConfig.smartCurrentLimit(IntakeConstants.currentLimit);
 
         intakeConfig.limitSwitch.reverseLimitSwitchType(LimitSwitchConfig.Type.kNormallyOpen);
 

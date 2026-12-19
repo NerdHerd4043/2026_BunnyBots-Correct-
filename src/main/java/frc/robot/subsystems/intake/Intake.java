@@ -24,12 +24,8 @@ public class Intake extends SubsystemBase {
         intakeMotor.configure(intakeConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
     }
 
-    public SparkLimitSwitch getTopLimtitSwitch() {
-        return intakeMotor.getReverseLimitSwitch();
-    }
-
     public void runIntake(int direction) {
-        intakeMotor.set(IntakeConstants.intakeMotorSpeed);
+        intakeMotor.set(IntakeConstants.intakeMotorSpeed * direction);
     }
 
     public void stopIntake() {

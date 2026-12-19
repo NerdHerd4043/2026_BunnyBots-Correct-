@@ -28,7 +28,7 @@ public class RobotContainer {
   Drivebase drivebase = new Drivebase();
   Limelight limelight = new Limelight();
   Intake intake = new Intake();
-  Elevator elevator = new Elevator(intake.getTopLimtitSwitch());
+  Elevator elevator = new Elevator();
 
   public RobotContainer() {
     drivebase.setDefaultCommand(

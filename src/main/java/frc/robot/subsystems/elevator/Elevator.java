@@ -17,10 +17,7 @@ public class Elevator extends SubsystemBase {
     private SparkMax leftMotor = new SparkMax(ElevatorConstants.leftElevatorMotorID, MotorType.kBrushless);
     private SparkMax rightMotor = new SparkMax(ElevatorConstants.rightElevatorMotorID, MotorType.kBrushless);
 
-    // private SparkLimitSwitch bottomLimitSwitch;
-    // private SparkLimitSwitch topLimitSwitch;
-
-    public Elevator(SparkLimitSwitch topLimitSwitch) {
+    public Elevator() {
         final SparkMaxConfig leftMotorConfig = new SparkMaxConfig();
         final SparkMaxConfig rightMotorConfig = new SparkMaxConfig();
 
@@ -31,15 +28,8 @@ public class Elevator extends SubsystemBase {
         leftMotorConfig.smartCurrentLimit(ElevatorConstants.currentLimit);
         rightMotorConfig.smartCurrentLimit(ElevatorConstants.currentLimit);
 
-        // rightMotorConfig.limitSwitch.reverseLimitSwitchType(LimitSwitchConfig.Type.kNormallyOpen);
-
         leftMotor.configure(leftMotorConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
         rightMotor.configure(rightMotorConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
-
-        // this.bottomLimitSwitch = rightMotor.getReverseLimitSwitch();
-        // this.topLimitSwitch = topLimitSwitch;
-
-        rightMotor.getAnalog().getVoltage();
 
     }
 

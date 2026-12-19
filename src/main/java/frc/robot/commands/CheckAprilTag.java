@@ -58,18 +58,14 @@ public class CheckAprilTag extends Command {
 
         // do we have mr. target
         if (LimelightHelpers.getTV("limelight-right")) {
-            Pose3d pos = LimelightHelpers.getTargetPose3d_RobotSpace("limelight-right");
+            Pose3d pos = LimelightHelpers.getBotPose3d_TargetSpace("limelight-right");
 
-            drivebase.robotOrientedDrive(getXSpeed(pos), 0, 0);
-
-            System.out.println(getXSpeed(pos));
+            drivebase.robotOrientedDrive(getXSpeed(pos), getYSpeed(pos), getTurningSpeed(pos));
 
         } else if (LimelightHelpers.getTV("limelight-left")) {
             Pose3d pos = LimelightHelpers.getTargetPose3d_RobotSpace("limelight-left");
 
-            drivebase.robotOrientedDrive(getXSpeed(pos), 0, 0);
-
-            System.out.println(getXSpeed(pos));
+            drivebase.robotOrientedDrive(getXSpeed(pos), getYSpeed(pos), getTurningSpeed(pos));
 
         } else {
             stopRobot();
@@ -99,7 +95,7 @@ public class CheckAprilTag extends Command {
         // angles are good yes :D
         if (limeLightTX >= 0 + LimelightConstants.turningDeadband) {
             // Rotate robot right
-            return -LimelightConstants.turningSpeed;
+            return LimelightConstants.turningSpeed;
 
             // For if I have time to get PID stuff working
 
@@ -107,7 +103,7 @@ public class CheckAprilTag extends Command {
 
         } else if (limeLightTX <= 0 - LimelightConstants.turningDeadband) {
             // Rotate robot left
-            return LimelightConstants.turningSpeed;
+            return -LimelightConstants.turningSpeed;
 
             // For if I have time to get PID stuff working
 
@@ -121,11 +117,9 @@ public class CheckAprilTag extends Command {
     private double getYSpeed(Pose3d pos) {
         double disRobotToAprilTagY = pos.getX();
 
-        SmartDashboard.putNumber("Distence From Robot to April Tag Y", disRobotToAprilTagY);
-
         if (disRobotToAprilTagY > 0 + LimelightConstants.yMovingDeadband) {
             // Move the robot left
-            return -LimelightConstants.movingSpeed;
+            return LimelightConstants.movingSpeed;
 
             // For if I have time to get PID stuff working
 
@@ -133,7 +127,7 @@ public class CheckAprilTag extends Command {
 
         } else if (disRobotToAprilTagY < 0 - LimelightConstants.yMovingDeadband) {
             // Move the robot right
-            return LimelightConstants.movingSpeed;
+            return -LimelightConstants.movingSpeed;
 
             // For if I have time to get PID stuff working
 
@@ -146,7 +140,7 @@ public class CheckAprilTag extends Command {
     }
 
     private double getXSpeed(Pose3d pos) {
-        double disRobotToAprilTag = -pos.getY();
+        double disRobotToAprilTag = LimelightConstants.xOffset - pos.getZ();
 
         System.out.println(disRobotToAprilTag);
 

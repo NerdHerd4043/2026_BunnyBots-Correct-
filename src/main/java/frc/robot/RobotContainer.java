@@ -97,11 +97,11 @@ public class RobotContainer {
 
     controller.a().whileTrue(aprilTagCommand);
 
-    controller.povUp().whileTrue(elevator.goUpCommand());
-    controller.povDown().whileTrue(elevator.goDownCommand());
+    controller.rightTrigger().whileTrue(elevator.goUpCommand());
+    controller.leftTrigger().whileTrue(elevator.goDownCommand());
 
-    controller.x().whileTrue(intake.intakeCommand());
-    controller.y().whileTrue(intake.outtakeCommand());
+    controller.leftBumper().whileTrue(intake.intakeCommand());
+    controller.rightBumper().whileTrue(intake.outtakeCommand());
 
     controller.b().onTrue(drivebase.resetGyro());
 

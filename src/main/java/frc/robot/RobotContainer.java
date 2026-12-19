@@ -4,6 +4,8 @@
 
 package frc.robot;
 
+import edu.wpi.first.wpilibj.smartdashboard.SendableChooser;
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
@@ -17,6 +19,7 @@ import frc.robot.subsystems.elevator.Elevator;
 import frc.robot.subsystems.intake.Intake;
 import frc.robot.subsystems.limelight.Limelight;
 
+import com.pathplanner.lib.auto.AutoBuilder;
 import com.pathplanner.lib.auto.NamedCommands;
 
 import cowlib.Util;
@@ -30,12 +33,17 @@ public class RobotContainer {
   Intake intake = new Intake();
   Elevator elevator = new Elevator();
 
+  private SendableChooser<Command> autoChooser;
+
   public RobotContainer() {
     drivebase.setDefaultCommand(
         new Drive(
             drivebase,
             this::getScaledXY,
             () -> scaleRotationAxis(controller.getRightX())));
+
+    autoChooser = AutoBuilder.buildAutoChooser(); // Default auto will be `Commands.none()`
+    SmartDashboard.putData("Auto Mode", autoChooser);
 
     configureNamedCommands();
     configureBindings();
@@ -65,7 +73,7 @@ public class RobotContainer {
 
   private double scaleRotationAxis(double input) {
     return this.deadband(this.squared(input), DriveConstants.deadband) *
-        drivebase.getMaxAngleVelocity() * -0.6;
+        drivebase.getMaxAngleVelocity() * -0.6 * 0.75;
   }
 
   private double squared(double input) {
@@ -99,6 +107,9 @@ public class RobotContainer {
 
     controller.rightTrigger().whileTrue(elevator.goUpCommand());
     controller.leftTrigger().whileTrue(elevator.goDownCommand());
+    controller.povDown().onTrue(Commands.run(() -> {
+      elevator.goUp();
+    }));
 
     controller.leftBumper().whileTrue(intake.intakeCommand());
     controller.rightBumper().whileTrue(intake.outtakeCommand());
@@ -114,6 +125,8 @@ public class RobotContainer {
   }
 
   public Command getAutonomousCommand() {
-    return Commands.print("No autonomous command configured");
+    // This, plus some lines above, creates a drop down menu on the dashboard for
+    // selecting our auto.
+    return this.autoChooser.getSelected();
   }
 }

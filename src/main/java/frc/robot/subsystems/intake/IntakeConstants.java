@@ -5,6 +5,6 @@ public class IntakeConstants {
 
     public final static int currentLimit = 30;
 
-    public final static double intakeMotorSpeed = 0.3;
+    public final static double intakeMotorSpeed = 0.4;
 
 }

@@ -7,7 +7,7 @@
         {
           "type": "path",
           "data": {
-            "pathName": "Drop Intake"
+            "pathName": "Left Drop Intake"
           }
         },
         {
@@ -19,13 +19,13 @@
         {
           "type": "path",
           "data": {
-            "pathName": "Pick Up Cone"
+            "pathName": "Left Pick Up Cone"
           }
         },
         {
           "type": "path",
           "data": {
-            "pathName": "Turn Around"
+            "pathName": "Left Turn"
           }
         },
         {

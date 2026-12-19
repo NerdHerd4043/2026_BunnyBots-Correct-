@@ -73,15 +73,27 @@ public class RobotContainer {
   }
 
   private void configureNamedCommands() {
-    NamedCommands.registerCommand(null, Commands.sequence());
+    Trigger cancelAutoAprilTag = new Trigger(() -> anyJoystickInput());
+
+    NamedCommands.registerCommand("Auto Apriltag",
+        Commands.sequence(new CheckAprilTag(limelight, drivebase).until(cancelAutoAprilTag)));
+
+    NamedCommands.registerCommand("Elevator Up", Commands.run(() -> {
+      elevator.goUp();
+    }));
+    NamedCommands.registerCommand("Elevator Down", Commands.run(() -> {
+      elevator.goDown();
+    }));
+    NamedCommands.registerCommand("Elevator Stop", Commands.run(() -> {
+      elevator.stop();
+    }));
+
+    NamedCommands.registerCommand("Intake", intake.intakeCommand());
+    NamedCommands.registerCommand("Outtake", intake.outtakeCommand());
   }
 
   private void configureBindings() {
-
-    Trigger cancelAutoAprilTag = new Trigger(() -> anyJoystickInput());
-
-    Command aprilTagCommand = Commands
-        .sequence(new CheckAprilTag(limelight, drivebase).until(cancelAutoAprilTag));
+    Command aprilTagCommand = NamedCommands.getCommand("Auto Apriltag");
 
     controller.a().whileTrue(aprilTagCommand);
 

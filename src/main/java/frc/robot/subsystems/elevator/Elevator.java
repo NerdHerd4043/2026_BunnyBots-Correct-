@@ -31,16 +31,16 @@ public class Elevator extends SubsystemBase {
 
     }
 
-    private void stop() {
+    public void stop() {
         rightMotor.stopMotor();
     }
 
-    private void goUp() {
+    public void goUp() {
         rightMotor.set(ElevatorConstants.speed);
 
     }
 
-    private void goDown() {
+    public void goDown() {
         rightMotor.set(-ElevatorConstants.speed);
 
     }
@@ -49,7 +49,6 @@ public class Elevator extends SubsystemBase {
         return this.run(() -> {
             goUp();
         }).finallyDo(() -> {
-
             stop();
         });
 

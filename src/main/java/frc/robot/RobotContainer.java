@@ -105,8 +105,8 @@ public class RobotContainer {
 
     controller.a().whileTrue(aprilTagCommand);
 
-    controller.rightTrigger().whileTrue(elevator.goUpCommand());
-    controller.leftTrigger().whileTrue(elevator.goDownCommand());
+    controller.leftTrigger().whileTrue(elevator.goUpCommand());
+    controller.rightTrigger().whileTrue(elevator.goDownCommand());
     controller.povDown().onTrue(Commands.run(() -> {
       elevator.goUp();
     }));

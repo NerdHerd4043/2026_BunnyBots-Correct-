@@ -21,7 +21,7 @@ public class Elevator extends SubsystemBase {
 
         rightMotorConfig.inverted(true);
 
-        leftMotorConfig.follow(rightMotor, true);
+        leftMotorConfig.follow(rightMotor, false);
 
         leftMotorConfig.smartCurrentLimit(ElevatorConstants.currentLimit);
         rightMotorConfig.smartCurrentLimit(ElevatorConstants.currentLimit);

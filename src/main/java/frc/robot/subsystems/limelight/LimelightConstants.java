@@ -5,7 +5,7 @@ public final class LimelightConstants {
     public static final double xMovingDeadband = 0.2;
     public static final double yMovingDeadband = 0.06;
 
-    public static final double xOffset = -0.25;
+    public static final double xOffset = -0.3;
 
     public static final double raiseElevatorDis = 2.0;
 

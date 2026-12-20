@@ -6,6 +6,7 @@ import com.revrobotics.spark.SparkMax;
 import com.revrobotics.spark.SparkLowLevel.MotorType;
 import com.revrobotics.spark.config.LimitSwitchConfig;
 import com.revrobotics.spark.config.SparkMaxConfig;
+import com.revrobotics.spark.config.SparkBaseConfig.IdleMode;
 
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
@@ -17,6 +18,8 @@ public class Intake extends SubsystemBase {
         final SparkMaxConfig intakeConfig = new SparkMaxConfig();
 
         intakeConfig.inverted(false);
+
+        intakeConfig.idleMode(IdleMode.kBrake);
 
         intakeConfig.smartCurrentLimit(IntakeConstants.currentLimit);
 

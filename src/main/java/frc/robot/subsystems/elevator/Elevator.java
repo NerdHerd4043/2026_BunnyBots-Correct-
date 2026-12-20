@@ -5,6 +5,7 @@ import com.revrobotics.ResetMode;
 import com.revrobotics.spark.SparkMax;
 import com.revrobotics.spark.SparkLowLevel.MotorType;
 import com.revrobotics.spark.config.SparkMaxConfig;
+import com.revrobotics.spark.config.SparkBaseConfig.IdleMode;
 
 import edu.wpi.first.epilogue.Logged;
 import edu.wpi.first.wpilibj2.command.Command;
@@ -19,9 +20,12 @@ public class Elevator extends SubsystemBase {
         final SparkMaxConfig leftMotorConfig = new SparkMaxConfig();
         final SparkMaxConfig rightMotorConfig = new SparkMaxConfig();
 
+        leftMotorConfig.idleMode(IdleMode.kBrake);
+        rightMotorConfig.idleMode(IdleMode.kBrake);
+
         rightMotorConfig.inverted(true);
 
-        leftMotorConfig.follow(rightMotor, false);
+        leftMotorConfig.follow(rightMotor, true);
 
         leftMotorConfig.smartCurrentLimit(ElevatorConstants.currentLimit);
         rightMotorConfig.smartCurrentLimit(ElevatorConstants.currentLimit);
